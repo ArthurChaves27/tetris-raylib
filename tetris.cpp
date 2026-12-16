@@ -3,8 +3,8 @@
 
 using namespace std;
 
-int main () {
-  
+int main () { 
+
   Rectangle rec = {25,25,25,25};
 
   InitWindow(360, 540, "test");
@@ -20,15 +20,19 @@ int main () {
     {{1,1, 1, 1},{0,0, 0, 0},{0,0,0, 0},{0, 0, 0, 0}} // Reto
   };
 
-  int n = 3;
+  int n = GetRandomValue(0, 6);
   vector<vector<int>> grid = pieces[n]; 
 
   while (!WindowShouldClose()) {
     ClearBackground(WHITE);
+    if(IsKeyPressed(KEY_N)){ 
+      n = GetRandomValue(0, 6);;
+      grid = pieces[n];
+    }
     BeginDrawing();
       for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) { 
-          if(grid[i][j] == 1) DrawRectangleRounded((Rectangle){(float)(25*(i+1)), (float)(25*(j+1)), 25, 25}, 0.2, 0, GREEN);
+          if(grid[i][j] == 1) DrawRectangleRounded((Rectangle){(float)(25*(i+1)), (float)(25*(j+1)), 25, 25}, 0.2, 0, RED);
         }
       }
     EndDrawing();
